@@ -1,0 +1,3110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TravelAvenue</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --accent:#C98662;
+      --accent-2:#B97957;
+
+      --bg:#F5F2ED;
+      --card:#FFFFFF;
+      --cardStroke:#E8E1D8;
+
+      --title:#3B3631;   /* красивый тёмно-серый заголовков карточек */
+      --muted:#8D857C;
+      --text:#1E1B17;
+
+      --heroText: rgba(255,255,255,.92);
+      --heroMuted: rgba(255,255,255,.78);
+
+      --pill:999px;
+      --container:1180px;     /* общий контейнер */
+      --containerWide:1280px; /* ✅ для блока с карточками (чтобы они были шире как на скрине) */
+
+      /* ✅ свой фон */
+      --hero-bg: url("hero.jpg");
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+    }
+    a{ color:inherit; text-decoration:none; }
+    button{ font:inherit; }
+
+    .container{
+      width:min(var(--container), calc(100% - 48px));
+      margin:0 auto;
+    }
+    .container--wide{
+      width:min(var(--containerWide), calc(100% - 48px));
+      margin:0 auto;
+    }
+
+    /* ================= HEADER ================= */
+    .header{
+      position: fixed;
+      top:0; left:0; right:0;
+      z-index: 50;
+      padding: 18px 0;
+      transition: .25s ease;
+      background: rgba(245,242,237,.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(30,27,23,.06);
+    }
+    .header--transparent{
+      background: transparent;
+      border-bottom: 1px solid rgba(255,255,255,.10);
+      backdrop-filter: none;
+    }
+    .header__inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 18px;
+    }
+    .logo{
+      font-family: "Playfair Display", serif;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: .2px;
+      font-size: 28px;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .nav{
+      display:flex;
+      align-items:center;
+      gap: 38px;
+      margin-left:auto;
+      margin-right: 14px;
+    }
+    .nav a{
+      font-size: 15px;
+      color: rgba(30,27,23,.70);
+      transition:.2s ease;
+    }
+    .header--transparent .nav a{ color: rgba(255,255,255,.72); }
+    .nav a:hover{ color: rgba(30,27,23,.92); }
+    .header--transparent .nav a:hover{ color: rgba(255,255,255,.95); }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      border-radius: var(--pill);
+      padding: 14px 22px;
+      border: 1px solid transparent;
+      cursor:pointer;
+      user-select:none;
+      white-space: nowrap;
+      transition: .2s ease;
+      font-size: 15px;
+      font-weight: 500;
+    }
+    .btn--primary{
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 12px 30px rgba(0,0,0,.12);
+    }
+    .btn--primary:hover{ background: var(--accent-2); }
+
+    /* ================= HERO ================= */
+    .hero{
+      position:relative;
+      min-height:100vh;
+      overflow:hidden;
+      isolation:isolate;
+      padding-top: 76px;
+    }
+    .hero__bg{
+      position:absolute; inset:0;
+      background-image: var(--hero-bg);
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.02);
+      z-index:-2;
+    }
+    .hero__overlay{
+      position:absolute; inset:0;
+      background:
+        radial-gradient(1200px 600px at 18% 40%, rgba(0,0,0,.52), rgba(0,0,0,.10) 55%, rgba(0,0,0,.05) 70%),
+        linear-gradient(to bottom, rgba(0,0,0,.32), rgba(0,0,0,.22) 35%, rgba(0,0,0,.32));
+      z-index:-1;
+    }
+
+    .hero__content{
+      padding: 84px 0 120px;
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 36px;
+      align-items:start;
+    }
+    .hero__left{ max-width: 640px; }
+
+    .hero h1{
+      margin: 0 0 22px;
+      font-family: "Playfair Display", serif;
+      font-weight: 500;
+      letter-spacing: .2px;
+      line-height: .95;
+      color: var(--heroText);
+      font-size: clamp(44px, 4.4vw, 92px);
+      text-shadow: 0 12px 40px rgba(0,0,0,.35);
+    }
+
+    .hero__desc{
+      margin:0 0 28px;
+      font-size: 20px;
+      line-height: 1.55;
+      color: var(--heroMuted);
+      max-width: 600px;
+      text-shadow: 0 10px 34px rgba(0,0,0,.30);
+    }
+
+    .hero__actions{
+      display:flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+
+    .btn--ghost{
+      background: rgba(255,255,255,.10);
+      border-color: rgba(255,255,255,.22);
+      color: rgba(255,255,255,.92);
+      backdrop-filter: blur(8px);
+    }
+    .btn--ghost:hover{
+      background: rgba(255,255,255,.14);
+      border-color: rgba(255,255,255,.30);
+    }
+
+    .chiprow{
+      display:flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding: 10px 16px;
+      border-radius: var(--pill);
+      border: 1px solid rgba(255,255,255,.26);
+      background: rgba(255,255,255,.06);
+      color: rgba(255,255,255,.78);
+      backdrop-filter: blur(8px);
+      font-size: 14px;
+    }
+
+    .scroll{
+      position:absolute;
+      left:50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      width: 46px; height: 46px;
+      border-radius: var(--pill);
+      display:grid;
+      place-items:center;
+      background: rgba(0,0,0,.10);
+      border: 1px solid rgba(255,255,255,.12);
+      backdrop-filter: blur(6px);
+      transition: .2s ease;
+    }
+    .scroll:hover{ background: rgba(0,0,0,.18); }
+
+    .chat{
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: var(--accent);
+      display:grid;
+      place-items:center;
+      box-shadow: 0 18px 40px rgba(0,0,0,.18);
+      z-index: 60;
+      transition:.2s ease;
+    }
+    .chat:hover{ background: var(--accent-2); }
+
+    /* ================= SECTION: Для кого это ================= */
+    .section{
+      padding: 96px 0 106px;
+      background: var(--bg);
+    }
+    .section__head{
+      text-align:center;
+      margin-bottom: 56px;
+    }
+    .section__title{
+      margin: 0 0 10px;
+      font-family: "Playfair Display", serif;
+      font-weight: 600;
+      font-size: clamp(34px, 3.2vw, 54px);
+      letter-spacing: .2px;
+      color: #2A2622;
+    }
+    .section__subtitle{
+      margin:0;
+      font-size: 18px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    /* ✅ карточки широкие (за счёт wide-container) + много воздуха внутри */
+    .card{
+      background: var(--card);
+      border: 1px solid var(--cardStroke);
+      border-radius: 16px;
+      box-shadow: 0 12px 34px rgba(30,27,23,.06);
+      padding: 34px 32px 30px;
+      min-height: 300px;
+    }
+
+    .card__iconbox{
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      background: #F6ECE6;
+      display:grid;
+      place-items:center;
+      margin-bottom: 24px;
+    }
+
+    .card__icon{
+      width: 30px;
+      height: 30px;
+      display:block;
+    }
+    .card__icon svg{
+      width:100%;
+      height:100%;
+      display:block;
+      stroke: var(--accent);
+      stroke-width: 1.8;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ✅ ключ: текст стоит “колонкой” слева, а справа остается воздух (как на скрине) */
+    .card__content{
+      max-width: 255px;  /* ограничиваем ширину текста внутри карточки */
+    }
+
+    .card__title{
+      margin: 0 0 12px;
+      font-family: "Playfair Display", serif;
+      font-weight: 600;
+      font-size: 22px;
+      color: var(--title);
+      line-height: 1.2;
+    }
+    .card__text{
+      margin:0;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    /* ========= Responsive ========= */
+    @media (max-width: 1280px){
+      .cards{ grid-template-columns: repeat(2, 1fr); }
+      .card{ min-height: 290px; }
+      .card__content{ max-width: 340px; } /* в 2 колонки можно дать тексту чуть больше */
+    }
+
+    @media (max-width: 920px){
+      .nav{ display:none; }
+      .header{ background: rgba(245,242,237,.94); border-bottom: 1px solid rgba(0,0,0,.06); }
+      .header--transparent{ background: rgba(245,242,237,.94); border-bottom: 1px solid rgba(0,0,0,.06); }
+      .logo{ font-size: 26px; }
+
+      .hero{ padding-top: 74px; }
+      .hero__content{
+        grid-template-columns: 1fr;
+        padding: 70px 0 110px;
+      }
+      .hero__actions{
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .btn{
+        width: 100%;
+        padding: 16px 18px;
+        font-size: 18px;
+      }
+
+      .cards{ grid-template-columns: 1fr; }
+      .section{ padding: 84px 0 92px; }
+      .section__head{ margin-bottom: 40px; }
+      .card__content{ max-width: 420px; }
+    }
+
+    @media (max-width: 420px){
+      .container, .container--wide{ width: calc(100% - 32px); }
+      .chat{ right: 16px; bottom: 16px; width: 58px; height: 58px; }
+      .card{ padding: 28px 22px 24px; min-height: 0; }
+      .card__content{ max-width: 320px; }
+    }
+
+
+    .ta-formats{
+  background: #F5F2ED; /* тёплый беж, как на скрине */
+  padding: 88px 0 96px;
+}
+
+.ta-formats__container{
+  width: min(1280px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.ta-formats__head{
+  text-align: center;
+  margin-bottom: 52px;
+}
+
+.ta-formats__title{
+  margin: 0 0 10px;
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  letter-spacing: .2px;
+  color: #2A2622;
+  font-size: clamp(34px, 3.4vw, 56px);
+}
+
+.ta-formats__subtitle{
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #8D857C; /* серый как на скрине */
+}
+
+/* grid: чуть больше расстояние + карточки “дышат” */
+.ta-formats__grid{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;               /* было 26 */
+}
+
+/* карточки: больше */
+.ta-format-card{
+  background: #FFFFFF;
+  border: 1px solid #E8E1D8;
+  border-radius: 16px;
+  box-shadow: 0 12px 34px rgba(30,27,23,.06);
+  padding: 34px 26px 30px; /* было 28 22 24 */
+  text-align: center;
+  min-height: 198px;       /* было 170 */
+  display: grid;
+  align-content: center;
+  justify-items: center;
+}
+
+/* круг под иконку: больше диаметр */
+.ta-format-card__iconWrap{
+  width: 72px;            /* было 62 */
+  height: 72px;           /* было 62 */
+  border-radius: 50%;
+  background: #F6ECE6;
+  display: grid;
+  place-items: center;
+  margin-bottom: 16px;    /* было 14 */
+}
+
+/* сама иконка чуть крупнее */
+.ta-ico{
+  width: 32px;            /* было 28 */
+  height: 32px;           /* было 28 */
+  stroke: #C98662;
+  stroke-width: 1.8;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* типографика чуть крупнее */
+.ta-format-card__title{
+  margin: 0 0 9px;        /* было 8 */
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  font-size: 21px;        /* было 20 */
+  color: #3B3631;
+  line-height: 1.25;
+}
+
+.ta-format-card__text{
+  margin: 0;
+  font-size: 15.5px;      /* было 15 */
+  line-height: 1.55;
+  color: #8D857C;
+  max-width: 280px;       /* было 260 */
+}
+
+/* ====== Адаптация под ВСЕ устройства ====== */
+@media (max-width: 1200px){
+  .ta-formats__grid{ grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 720px){
+  .ta-formats{ padding: 74px 0 82px; }
+  .ta-formats__container{ width: calc(100% - 32px); }
+  .ta-formats__grid{ grid-template-columns: 1fr; gap: 22px; }
+  .ta-format-card{ padding: 30px 20px 26px; min-height: 190px; }
+  .ta-format-card__iconWrap{ width: 70px; height: 70px; }
+  .ta-ico{ width: 32px; height: 32px; }
+}
+
+
+
+
+
+.ta-services{
+  background: #F5F2ED; /* фон секции как на скрине */
+  padding: 92px 0 110px;
+}
+
+.ta-services__container{
+  width: min(1280px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.ta-services__head{
+  text-align: center;
+  margin-bottom: 54px;
+}
+
+.ta-services__title{
+  margin: 0 0 10px;
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  letter-spacing: .2px;
+  color: #2A2622;
+  font-size: clamp(34px, 3.4vw, 56px);
+}
+
+.ta-services__subtitle{
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #8D857C;
+}
+
+/* 6 карточек в ряд (как на фото) */
+.ta-services__grid{
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 26px;
+  align-items: stretch;
+}
+
+/* карточка: как “плитка” */
+.ta-service-card{
+  background: rgba(255,255,255,.55); /* на скрине плитки чуть “молочные” */
+  border: 1px solid #E8E1D8;
+  border-radius: 16px;
+  box-shadow: 0 12px 34px rgba(30,27,23,.05);
+  padding: 28px 18px 24px;
+  min-height: 180px;
+
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  text-align: center;
+}
+
+.ta-service-card__iconWrap{
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: #F6ECE6; /* круг под иконку */
+  display: grid;
+  place-items: center;
+  margin-bottom: 14px;
+}
+
+.ta-svc-ico{
+  width: 30px;
+  height: 30px;
+  stroke: #C98662;
+  stroke-width: 1.8;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* подпись под иконкой */
+.ta-service-card__label{
+  margin: 0;
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.25;
+  color: #3B3631;
+}
+
+/* ===== адаптация под ВСЕ устройства ===== */
+@media (max-width: 1280px){
+  .ta-services__grid{ grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 900px){
+  .ta-services{ padding: 80px 0 92px; }
+  .ta-services__grid{ grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 620px){
+  .ta-services__container{ width: calc(100% - 32px); }
+  .ta-services__grid{ grid-template-columns: 1fr; gap: 18px; }
+  .ta-service-card{ min-height: 172px; }
+  .ta-service-card__iconWrap{ width: 72px; height: 72px; }
+}
+
+
+
+
+.ta-dest{
+  background: #F5F2ED;
+  padding: 92px 0 110px;
+}
+
+.ta-dest__container{
+  width: min(1280px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.ta-dest__head{
+  text-align: center;
+  margin-bottom: 54px;
+}
+
+.ta-dest__title{
+  margin: 0 0 10px;
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  letter-spacing: .2px;
+  color: #2A2622;
+  font-size: clamp(34px, 3.4vw, 56px);
+}
+
+.ta-dest__subtitle{
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #8D857C;
+}
+
+.ta-dest__grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.ta-destCard{
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #ddd;
+  border: 1px solid rgba(232,225,216,.9);
+  box-shadow: 0 12px 34px rgba(30,27,23,.08);
+  height: 210px; /* как на скрине */
+  display: block;
+}
+
+.ta-destCard__img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.02);
+}
+
+.ta-destCard__overlay{
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(0,0,0,.62) 0%, rgba(0,0,0,.28) 32%, rgba(0,0,0,0) 65%);
+}
+
+.ta-destCard__content{
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 16px;
+}
+
+.ta-destCard__row{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.ta-pin{
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+}
+.ta-pin svg{
+  width: 100%;
+  height: 100%;
+  display: block;
+  stroke: #C98662;
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,.35));
+}
+
+.ta-destCard__name{
+  margin: 0;
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.1;
+  color: rgba(255,255,255,.96);
+  text-shadow: 0 10px 28px rgba(0,0,0,.38);
+}
+
+.ta-destCard__desc{
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.35;
+  color: rgba(255,255,255,.72);
+  text-shadow: 0 10px 28px rgba(0,0,0,.38);
+}
+
+/* лёгкий hover — очень “дорого” */
+.ta-destCard{
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.ta-destCard:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 16px 44px rgba(30,27,23,.12);
+}
+
+/* ===== адаптация под все устройства ===== */
+@media (max-width: 1200px){
+  .ta-dest__grid{ grid-template-columns: repeat(2, 1fr); }
+  .ta-destCard{ height: 220px; }
+}
+
+@media (max-width: 720px){
+  .ta-dest{ padding: 78px 0 92px; }
+  .ta-dest__container{ width: calc(100% - 32px); }
+  .ta-dest__grid{ grid-template-columns: 1fr; }
+  .ta-destCard{ height: 230px; }
+  .ta-destCard__name{ font-size: 21px; }
+}
+
+
+
+
+.ta-why{
+  background: #F5F2ED;
+  padding: 96px 0 110px;
+}
+
+.ta-why__container{
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.ta-why__head{
+  text-align: center;
+  margin-bottom: 58px;
+}
+
+.ta-why__title{
+  margin: 0 0 10px;
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  letter-spacing: .2px;
+  color: #2A2622;
+  font-size: clamp(40px, 4vw, 64px);
+}
+
+.ta-why__subtitle{
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #8D857C;
+}
+
+/* 3 колонки, 2 ряда */
+.ta-why__grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 44px 56px; /* вертикаль / горизонталь, как “воздух” на скрине */
+  align-items: start;
+}
+
+.ta-whyItem{
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.ta-whyItem__icon{
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: #F6ECE6;
+  display: grid;
+  place-items: center;
+}
+
+.ta-whyIco{
+  width: 26px;
+  height: 26px;
+  stroke: #C98662;
+  stroke-width: 1.8;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ta-whyItem__title{
+  margin: 0 0 8px;
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.2;
+  color: #3B3631;
+}
+
+.ta-whyItem__desc{
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #8D857C;
+  max-width: 320px; /* чтобы переносы были “как на макете” */
+}
+
+/* ===== адаптация ===== */
+@media (max-width: 1100px){
+  .ta-why__grid{ grid-template-columns: repeat(2, 1fr); gap: 36px 44px; }
+}
+
+@media (max-width: 720px){
+  .ta-why{ padding: 78px 0 92px; }
+  .ta-why__container{ width: calc(100% - 32px); }
+  .ta-why__grid{ grid-template-columns: 1fr; gap: 26px; }
+  .ta-whyItem{ grid-template-columns: 54px 1fr; }
+  .ta-whyItem__icon{ width: 54px; height: 54px; }
+  .ta-whyItem__desc{ max-width: 520px; }
+}
+
+
+
+
+
+.ta-steps{
+  background: #F5F2ED;
+  padding: 96px 0 120px;
+}
+
+.ta-steps__container{
+  width: min(980px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.ta-steps__head{
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.ta-steps__title{
+  margin: 0 0 10px;
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  letter-spacing: .2px;
+  color: #2A2622;
+  font-size: clamp(40px, 4vw, 64px);
+}
+
+.ta-steps__subtitle{
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #8D857C;
+}
+
+/* список шагов */
+.ta-steps__list{
+  display: grid;
+  gap: 34px; /* вертикальный воздух как на скрине */
+}
+
+/* один шаг */
+.ta-step{
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 26px;
+  align-items: center;
+}
+
+/* оранжевый квадрат с номером */
+.ta-step__num{
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  background: #C98662;
+  color: rgba(255,255,255,.95);
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: .5px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 14px 36px rgba(201,134,98,.28);
+}
+
+/* текст */
+.ta-step__title{
+  margin: 0 0 8px;
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.15;
+  color: #3B3631;
+}
+
+.ta-step__text{
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #8D857C;
+  max-width: 640px;
+}
+
+/* ===== адаптация ===== */
+@media (max-width: 720px){
+  .ta-steps{ padding: 78px 0 96px; }
+  .ta-steps__container{ width: calc(100% - 32px); }
+
+  .ta-step{
+    grid-template-columns: 64px 1fr;
+    gap: 18px;
+  }
+
+  .ta-step__num{
+    width: 64px;
+    height: 64px;
+    border-radius: 14px;
+    font-size: 17px;
+  }
+
+  .ta-step__title{
+    font-size: 22px;
+  }
+
+  .ta-step__text{
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 420px){
+  .ta-step{
+    grid-template-columns: 56px 1fr;
+    gap: 14px;
+  }
+  .ta-step__num{
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    font-size: 16px;
+  }
+}
+
+
+
+
+.ta-cases{
+  background: #F5F2ED;
+  padding: 96px 0 120px;
+}
+
+.ta-cases__container{
+  width: min(1280px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.ta-cases__head{
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.ta-cases__title{
+  margin: 0 0 10px;
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  letter-spacing: .2px;
+  color: #2A2622;
+  font-size: clamp(38px, 3.8vw, 62px);
+}
+
+.ta-cases__subtitle{
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #8D857C;
+}
+
+.ta-cases__grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.ta-case{
+  background: #FFFFFF;
+  border: 1px solid #E8E1D8;
+  border-radius: 12px;
+  padding: 26px 26px 22px;
+  box-shadow: 0 10px 24px rgba(30,27,23,.06);
+}
+
+.ta-case--shadow{
+  box-shadow: 0 18px 40px rgba(30,27,23,.12);
+}
+
+.ta-case__title{
+  margin: 0 0 14px;
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 1.15;
+  color: #2F2B27;
+}
+
+.ta-case__tags{
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.ta-tag{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  line-height: 1;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.ta-tag--soft{
+  background: #F6ECE6;
+  border-color: #F1DED3;
+  color: #C98662;
+}
+
+.ta-tag--gold{
+  background: #FAF1D9;
+  border-color: #F2E2B9;
+  color: #CDA25A;
+}
+
+.ta-case__list{
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.ta-case__item{
+  position: relative;
+  padding-left: 30px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: #6F6760;
+}
+
+/* кружок с чек-иконкой */
+.ta-case__item::before{
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid #C98662;
+  background: transparent;
+}
+
+.ta-case__item::after{
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 7px;
+  width: 7px;
+  height: 4px;
+  border-left: 2px solid #C98662;
+  border-bottom: 2px solid #C98662;
+  transform: rotate(-45deg);
+}
+
+/* ===== hover-анимация для карточек кейсов ===== */
+.ta-case{
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  will-change: transform, box-shadow;
+}
+
+.ta-case:hover{
+  transform: translateY(-3px);
+  box-shadow: 0 20px 46px rgba(30,27,23,.14);
+  border-color: rgba(201,134,98,.35);
+}
+
+/* если хочешь, чтобы "центральная" карточка тоже анимировалась красиво */
+.ta-case--shadow{
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.ta-case--shadow:hover{
+  transform: translateY(-3px);
+  box-shadow: 0 26px 60px rgba(30,27,23,.16);
+  border-color: rgba(201,134,98,.40);
+}
+
+/* на телефонах hover не нужен */
+@media (hover: none){
+  .ta-case:hover,
+  .ta-case--shadow:hover{
+    transform: none;
+    box-shadow: 0 10px 24px rgba(30,27,23,.06);
+    border-color: #E8E1D8;
+  }
+}
+
+
+/* ===== адаптация ===== */
+@media (max-width: 1200px){
+  .ta-cases__grid{ grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 720px){
+  .ta-cases{ padding: 78px 0 96px; }
+  .ta-cases__container{ width: calc(100% - 32px); }
+  .ta-cases__grid{ grid-template-columns: 1fr; gap: 18px; }
+  .ta-case{ padding: 22px 20px 18px; }
+  .ta-case__title{ font-size: 24px; }
+}
+
+
+
+
+.ta-rev{
+  background: #F5F2ED;
+  padding: 96px 0 120px;
+}
+
+.ta-rev__container{
+  width: min(1280px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.ta-rev__head{
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.ta-rev__title{
+  margin: 0 0 10px;
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  letter-spacing: .2px;
+  color: #2A2622;
+  font-size: clamp(38px, 3.8vw, 62px);
+}
+
+.ta-rev__subtitle{
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #8D857C;
+}
+
+.ta-rev__grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+/* карточка */
+.ta-revCard{
+  background: #FFFFFF;
+  border: 1px solid #E8E1D8;
+  border-radius: 12px;
+  padding: 22px 24px 20px;
+  box-shadow: 0 10px 24px rgba(30,27,23,.06);
+  min-height: 320px;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+}
+
+/* звёзды */
+.ta-stars{
+  display: inline-flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.ta-star{
+  width: 18px;
+  height: 18px;
+  display: inline-block;
+  background: #C98662;
+  clip-path: polygon(
+    50% 3%,
+    61% 36%,
+    96% 36%,
+    68% 57%,
+    79% 91%,
+    50% 71%,
+    21% 91%,
+    32% 57%,
+    4% 36%,
+    39% 36%
+  );
+  filter: drop-shadow(0 6px 12px rgba(201,134,98,.18));
+}
+
+/* текст отзыва */
+.ta-revCard__text{
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.75;
+  color: #7A726B;
+  font-style: italic;
+}
+
+/* линия-разделитель */
+.ta-revCard__divider{
+  height: 1px;
+  background: #ECE4DA;
+  margin: 18px 0 14px;
+}
+
+/* имя/локация */
+.ta-revCard__meta{
+  display: grid;
+  gap: 4px;
+}
+
+.ta-revCard__name{
+  font-weight: 700;
+  color: #2F2B27;
+  font-size: 16px;
+}
+
+.ta-revCard__place{
+  color: #8D857C;
+  font-size: 14px;
+}
+
+/* ===== адаптация ===== */
+@media (max-width: 1200px){
+  .ta-rev__grid{ grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 720px){
+  .ta-rev{ padding: 78px 0 96px; }
+  .ta-rev__container{ width: calc(100% - 32px); }
+  .ta-rev__grid{ grid-template-columns: 1fr; gap: 18px; }
+  .ta-revCard{ padding: 20px 20px 18px; min-height: auto; }
+}
+
+
+
+
+
+
+.ta-about{
+  background: #F5F2ED;
+  padding: 96px 0 120px;
+}
+
+.ta-about__container{
+  width: min(1280px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+/* 2 колонки как на скрине */
+.ta-about__grid{
+  display: grid;
+  grid-template-columns: 520px 1fr;
+  gap: 78px;
+  align-items: start;
+}
+
+/* фото */
+.ta-about__photo{
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 16px 44px rgba(30,27,23,.10);
+  border: 1px solid rgba(232,225,216,.9);
+  background: #fff;
+}
+
+.ta-about__photo img{
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  aspect-ratio: 4 / 5; /* чтобы держало пропорции */
+}
+
+/* контент */
+.ta-about__title{
+  margin: 0 0 18px;
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  letter-spacing: .2px;
+  color: #2A2622;
+  font-size: clamp(38px, 3.6vw, 58px);
+}
+
+.ta-about__text p{
+  margin: 0 0 18px;
+  font-size: 18px;
+  line-height: 1.75;
+  color: #8D857C;
+}
+
+.ta-about__text p:last-child{
+  margin-bottom: 0;
+}
+
+/* метрики */
+.ta-about__stats{
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  gap: 70px;
+  margin-top: 34px;
+}
+
+.ta-stat__num{
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  font-size: 34px;
+  line-height: 1;
+  color: #C98662; /* терракота */
+  letter-spacing: .2px;
+  margin-bottom: 6px;
+}
+
+.ta-stat__label{
+  font-size: 14px;
+  color: #8D857C;
+}
+
+/* ===== адаптация ===== */
+@media (max-width: 1100px){
+  .ta-about__grid{
+    grid-template-columns: 420px 1fr;
+    gap: 48px;
+  }
+}
+
+@media (max-width: 900px){
+  .ta-about{
+    padding: 78px 0 96px;
+  }
+
+  .ta-about__grid{
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .ta-about__photo{
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .ta-about__stats{
+    gap: 46px;
+  }
+}
+
+@media (max-width: 520px){
+  .ta-about__container{
+    width: calc(100% - 32px);
+  }
+
+  .ta-about__text p{
+    font-size: 16.5px;
+    line-height: 1.7;
+  }
+
+  .ta-about__stats{
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .ta-stat__num{
+    font-size: 30px;
+  }
+}
+
+
+
+
+
+.ta-faq{
+  background: #F5F2ED;
+  padding: 96px 0 120px;
+}
+
+.ta-faq__container{
+  width: min(980px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.ta-faq__head{
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.ta-faq__title{
+  margin: 0 0 10px;
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  letter-spacing: .2px;
+  color: #2A2622;
+  font-size: clamp(38px, 3.8vw, 62px);
+}
+
+.ta-faq__subtitle{
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #8D857C;
+}
+
+/* список карточек */
+.ta-faq__list{
+  display: grid;
+  gap: 22px;
+}
+
+/* карточка */
+.ta-faqCard{
+  background: #FFFFFF;
+  border: 1px solid #E8E1D8;
+  border-radius: 12px;
+  padding: 22px 24px 20px;
+  box-shadow: 0 10px 24px rgba(30,27,23,.06);
+}
+
+/* вопрос */
+.ta-faqCard__q{
+  margin: 0 0 12px;
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.2;
+  color: #2F2B27;
+}
+
+/* ответ */
+.ta-faqCard__a{
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.75;
+  color: #8D857C;
+  max-width: 860px;
+}
+
+/* лёгкий hover как “премиум” (на десктопе) */
+.ta-faqCard{
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.ta-faqCard:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 18px 44px rgba(30,27,23,.12);
+  border-color: rgba(201,134,98,.28);
+}
+
+/* ===== адаптация ===== */
+@media (max-width: 720px){
+  .ta-faq{
+    padding: 78px 0 96px;
+  }
+
+  .ta-faq__container{
+    width: calc(100% - 32px);
+  }
+
+  .ta-faqCard{
+    padding: 18px 18px 16px;
+  }
+
+  .ta-faqCard__q{
+    font-size: 19px;
+    margin-bottom: 10px;
+  }
+
+  .ta-faqCard__a{
+    font-size: 15.5px;
+    line-height: 1.65;
+  }
+}
+
+@media (hover: none){
+  .ta-faqCard:hover{
+    transform: none;
+    box-shadow: 0 10px 24px rgba(30,27,23,.06);
+    border-color: #E8E1D8;
+  }
+}
+
+
+
+
+.ta-lead{
+  background:#F5F2ED;
+  padding:96px 0 120px;
+}
+
+.ta-lead__container{
+  width:min(1280px, calc(100% - 48px));
+  margin:0 auto;
+}
+
+.ta-lead__head{
+  text-align:center;
+  margin-bottom:48px;
+}
+
+.ta-lead__title{
+  margin:0 0 14px;
+  font-family:"Playfair Display", serif;
+  font-weight:600;
+  letter-spacing:.2px;
+  color:#2A2622;
+  font-size:clamp(40px, 4vw, 64px);
+  line-height:1.05;
+}
+
+.ta-lead__subtitle{
+  margin:0;
+  color:#8D857C;
+  font-size:18px;
+  line-height:1.55;
+}
+
+.ta-form{
+  width:min(720px, 100%);
+  margin:0 auto;
+  background:#FFFFFF;
+  border:1px solid #E8E1D8;
+  border-radius:12px;
+  box-shadow:0 10px 24px rgba(30,27,23,.06);
+  padding:26px 26px 22px;
+}
+
+.ta-field{ margin-bottom:18px; }
+
+.ta-label{
+  display:block;
+  margin:0 0 10px;
+  color:#2F2B27;
+  font-size:14px;
+}
+
+.ta-input, .ta-textarea{
+  width:100%;
+  border:1px solid #E8E1D8;
+  background:#F7F5F2;
+  border-radius:10px;
+  padding:14px 14px;
+  font-size:15px;
+  color:#2F2B27;
+  outline:none;
+  transition:border-color .15s ease, box-shadow .15s ease, background .15s ease;
+}
+
+.ta-textarea{
+  resize:vertical;
+  min-height:110px;
+}
+
+.ta-input::placeholder, .ta-textarea::placeholder{ color:#B0A79E; }
+
+.ta-input:focus, .ta-textarea:focus{
+  border-color:rgba(201,134,98,.55);
+  box-shadow:0 0 0 4px rgba(201,134,98,.16);
+  background:#FAF8F5;
+}
+
+/* состояние ошибки — аккуратно, без “крика” */
+.ta-invalid{
+  border-color:rgba(210, 92, 92, .55) !important;
+  box-shadow:0 0 0 4px rgba(210, 92, 92, .12) !important;
+  background:#FBF6F6 !important;
+}
+
+.ta-error{
+  margin-top:8px;
+  font-size:13px;
+  color:#C35B5B;
+  line-height:1.35;
+  min-height:18px;
+}
+
+/* чекбокс “кружок” как на скрине */
+.ta-consent{ margin:10px 0 18px; }
+
+.ta-check{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  cursor:pointer;
+  user-select:none;
+}
+
+.ta-check__input{
+  position:absolute;
+  opacity:0;
+  pointer-events:none;
+}
+
+.ta-check__ui{
+  width:18px;
+  height:18px;
+  border-radius:999px;
+  border:2px solid rgba(201,134,98,.9);
+  background:transparent;
+  margin-top:2px;
+  flex:0 0 auto;
+  position:relative;
+}
+
+.ta-check__input:checked + .ta-check__ui{
+  background:rgba(201,134,98,.14);
+}
+
+.ta-check__input:checked + .ta-check__ui::after{
+  content:"";
+  position:absolute;
+  left:5px; top:3px;
+  width:6px; height:9px;
+  border-right:2px solid #C98662;
+  border-bottom:2px solid #C98662;
+  transform:rotate(35deg);
+}
+
+.ta-check__text{
+  color:#8D857C;
+  font-size:14px;
+  line-height:1.6;
+}
+
+/* кнопка */
+.ta-btn{
+  width:100%;
+  border:0;
+  border-radius:10px;
+  padding:16px 18px;
+  background:#C98662;
+  color:#fff;
+  font-weight:600;
+  cursor:pointer;
+  transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+  box-shadow:0 14px 34px rgba(201,134,98,.26);
+}
+
+.ta-btn:hover{
+  transform:translateY(-1px);
+  box-shadow:0 20px 44px rgba(201,134,98,.30);
+}
+
+.ta-btn:disabled{
+  opacity:.7;
+  cursor:not-allowed;
+  transform:none;
+  box-shadow:0 12px 24px rgba(201,134,98,.18);
+}
+
+.ta-success{
+  margin-top:14px;
+  color:#2F2B27;
+  font-size:14px;
+  line-height:1.5;
+  min-height:18px;
+}
+
+/* ===== адаптация ===== */
+@media (max-width: 720px){
+  .ta-lead{ padding:78px 0 96px; }
+  .ta-lead__container{ width:calc(100% - 32px); }
+  .ta-lead__subtitle{ font-size:16px; }
+  .ta-form{ padding:20px 18px 18px; }
+}
+
+
+.ta-footer{
+  background:#343434;
+  color:#EDEAE5;
+  padding:72px 0 34px;
+}
+
+.ta-footer__container{
+  width:min(1280px, calc(100% - 48px));
+  margin:0 auto;
+}
+
+.ta-footer__top{
+  display:grid;
+  grid-template-columns: 1fr 420px;
+  align-items:start;
+  gap:64px;
+}
+
+/* left */
+.ta-footer__logo{
+  font-family:"Playfair Display", serif;
+  font-weight:600;
+  letter-spacing:.2px;
+  font-size:30px;
+  color:#FFFFFF;
+  margin-bottom:14px;
+}
+
+.ta-footer__tagline{
+  color:rgba(237,234,229,.72);
+  font-size:16px;
+  line-height:1.65;
+  max-width:520px;
+}
+
+/* right */
+.ta-footer__title{
+  font-family:"Playfair Display", serif;
+  font-weight:600;
+  color:#FFFFFF;
+  font-size:18px;
+  margin-bottom:14px;
+}
+
+.ta-footer__link{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:rgba(237,234,229,.75);
+  text-decoration:none;
+  font-size:15px;
+  line-height:1.6;
+  margin:10px 0;
+  width:fit-content;
+  transition:color .15s ease;
+}
+
+.ta-footer__link:hover{
+  color:#FFFFFF;
+}
+
+.ta-footer__ico{
+  display:inline-grid;
+  place-items:center;
+  color:rgba(237,234,229,.65);
+}
+
+/* social circles */
+.ta-footer__social{
+  display:flex;
+  gap:12px;
+  margin-top:16px;
+}
+
+.ta-socialBtn{
+  width:40px;
+  height:40px;
+  border-radius:999px;
+  display:grid;
+  place-items:center;
+  color:rgba(237,234,229,.75);
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.10);
+  text-decoration:none;
+  transition:transform .15s ease, background .15s ease, border-color .15s ease, color .15s ease;
+}
+
+.ta-socialBtn:hover{
+  transform:translateY(-1px);
+  background:rgba(255,255,255,.12);
+  border-color:rgba(255,255,255,.16);
+  color:#FFFFFF;
+}
+
+/* bottom */
+.ta-footer__bottom{
+  margin-top:52px;
+}
+
+.ta-footer__line{
+  height:1px;
+  background:rgba(255,255,255,.14);
+  margin-bottom:18px;
+}
+
+.ta-footer__copy{
+  text-align:center;
+  color:rgba(237,234,229,.55);
+  font-size:14px;
+}
+
+/* ===== адаптация ===== */
+@media (max-width: 900px){
+  .ta-footer__top{
+    grid-template-columns: 1fr;
+    gap:34px;
+  }
+
+  .ta-footer__contacts{
+    max-width:520px;
+  }
+}
+
+@media (max-width: 520px){
+  .ta-footer{
+    padding:58px 0 28px;
+  }
+
+  .ta-footer__container{
+    width:calc(100% - 32px);
+  }
+
+  .ta-footer__logo{
+    font-size:28px;
+  }
+
+  .ta-footer__tagline{
+    font-size:15px;
+  }
+}
+
+
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header id="siteHeader" class="header header--transparent">
+    <div class="container header__inner">
+      <a class="logo" href="#">TravelAvenue</a>
+
+      <nav class="nav" aria-label="Навигация">
+        <a href="#formats">Форматы</a>
+        <a href="#geo">География</a>
+        <a href="#about">О нас</a>
+        <a href="#reviews">Отзывы</a>
+      </nav>
+
+      <a class="btn btn--primary" href="#lead">Оставить заявку</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero__bg"></div>
+    <div class="hero__overlay"></div>
+
+    <div class="container hero__content">
+      <div class="hero__left">
+        <h1>Премиальные<br/>путешествия<br/>под ключ</h1>
+
+        <p class="hero__desc">
+          Создаю персональные маршруты в любой точке мира — от уединённых вилл на океане до насыщенных гастро-туров.
+          Забочусь о каждом шаге поездки, чтобы вы отдыхали, а не решали вопросы.
+        </p>
+
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#lead">Оставить заявку</a>
+
+          <a class="btn btn--ghost" href="https://wa.me/00000000000" target="_blank" rel="noreferrer">
+            <span aria-hidden="true" style="display:inline-block;width:18px;height:18px;margin-right:10px;">
+              <svg viewBox="0 0 24 24" fill="none" style="width:100%;height:100%;">
+                <path d="M20 12c0 4.418-3.582 8-8 8a8.96 8.96 0 0 1-3.6-.75L4 20l.9-3.2A7.96 7.96 0 0 1 4 12c0-4.418 3.582-8 8-8s8 3.582 8 8Z" stroke="rgba(255,255,255,.9)" stroke-width="1.6" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            Написать в WhatsApp
+          </a>
+        </div>
+
+        <div class="chiprow">
+          <span class="chip">20+ стран</span>
+          <span class="chip">24/7 на связи</span>
+          <span class="chip">Индивидуальные маршруты</span>
+          <span class="chip">Конфиденциальность</span>
+        </div>
+      </div>
+
+      <div></div>
+    </div>
+
+    <a class="scroll" href="#forwho" aria-label="Вниз">
+      <span aria-hidden="true" style="display:inline-block;width:18px;height:18px;">
+        <svg viewBox="0 0 24 24" fill="none" style="width:100%;height:100%;">
+          <path d="M6 9l6 6 6-6" stroke="rgba(255,255,255,.85)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+    </a>
+  </section>
+
+  <!-- SECTION: Для кого это -->
+  <section class="section" id="forwho">
+    <div class="container--wide">
+      <div class="section__head">
+        <h2 class="section__title">Для кого это</h2>
+        <p class="section__subtitle">Создаём путешествия для тех, кто ценит своё время и комфорт</p>
+      </div>
+
+      <div class="cards">
+
+        <!-- Card 1 -->
+        <article class="card">
+          <div class="card__iconbox">
+            <span class="card__icon" aria-hidden="true">
+              <!-- people -->
+              <svg viewBox="0 0 24 24">
+                <path d="M16 11.3c1.6 0 2.9-1.3 2.9-2.9S17.6 5.5 16 5.5s-2.9 1.3-2.9 2.9 1.3 2.9 2.9 2.9Z"/>
+                <path d="M8 12.2c1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3 1.3 3 3 3Z"/>
+                <path d="M3.6 20c.35-2.7 2.8-4.4 5.3-4.4s5 1.7 5.35 4.4"/>
+                <path d="M13.2 20c.25-2 1.85-3.45 3.95-3.45 2 0 3.55 1.1 4.05 3.45"/>
+              </svg>
+            </span>
+          </div>
+
+          <div class="card__content">
+            <h3 class="card__title">Предприниматели и<br/>руководители</h3>
+            <p class="card__text">Спокойный отдых с продуманными деталями, где всё организовано идеально</p>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="card">
+          <div class="card__iconbox">
+            <span class="card__icon" aria-hidden="true">
+              <!-- heart -->
+              <svg viewBox="0 0 24 24">
+                <path d="M12 20.4s-7.6-4.6-9.4-9.2C1.5 7.6 3.7 5.6 6.5 5.6c1.9 0 3.2 1 3.9 2.2.7-1.2 2-2.2 3.9-2.2 2.8 0 5 2 3.9 5.6-1.8 4.6-9.2 9.2-9.2 9.2Z"/>
+              </svg>
+            </span>
+          </div>
+
+          <div class="card__content">
+            <h3 class="card__title">Пары и молодожёны</h3>
+            <p class="card__text">Романтические маршруты и незабываемые моменты в самых красивых местах мира</p>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="card">
+          <div class="card__iconbox">
+            <span class="card__icon" aria-hidden="true">
+              <!-- people (same as card 1) -->
+              <svg viewBox="0 0 24 24">
+                <path d="M16 11.3c1.6 0 2.9-1.3 2.9-2.9S17.6 5.5 16 5.5s-2.9 1.3-2.9 2.9 1.3 2.9 2.9 2.9Z"/>
+                <path d="M8 12.2c1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3 1.3 3 3 3Z"/>
+                <path d="M3.6 20c.35-2.7 2.8-4.4 5.3-4.4s5 1.7 5.35 4.4"/>
+                <path d="M13.2 20c.25-2 1.85-3.45 3.95-3.45 2 0 3.55 1.1 4.05 3.45"/>
+              </svg>
+            </span>
+          </div>
+
+          <div class="card__content">
+            <h3 class="card__title">Семьи с детьми</h3>
+            <p class="card__text">Комфортные и безопасные путешествия с учётом потребностей каждого члена семьи</p>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="card">
+          <div class="card__iconbox">
+            <span class="card__icon" aria-hidden="true">
+              <!-- sparkles -->
+              <svg viewBox="0 0 24 24">
+                <path d="M12 3l.8 3.1c.3 1.2 1.2 2.1 2.4 2.4L18 9l-2.8.5c-1.2.2-2.1 1.2-2.4 2.4L12 15l-.8-3.1c-.3-1.2-1.2-2.1-2.4-2.4L6 9l2.8-.5c1.2-.2 2.1-1.2 2.4-2.4L12 3Z"/>
+                <path d="M19 13l.4 1.6c.16.6.62 1.06 1.22 1.22L22 16l-1.38.18c-.6.08-1.06.62-1.22 1.22L19 19l-.4-1.6c-.16-.6-.62-1.06-1.22-1.22L16 16l1.38-.18c.6-.08 1.06-.62 1.22-1.22L19 13Z"/>
+                <path d="M5 14l.35 1.35c.14.52.54.92 1.06 1.06L8 16.7l-1.59.21c-.52.07-.92.54-1.06 1.06L5 19.4l-.35-1.35c-.14-.52-.54-.92-1.06-1.06L2 16.7l1.59-.21c.52-.07.92-.54 1.06-1.06L5 14Z"/>
+              </svg>
+            </span>
+          </div>
+
+          <div class="card__content">
+            <h3 class="card__title">Компании друзей</h3>
+            <p class="card__text">Насыщенные активностями приключения или расслабленный отдых в уникальных локациях</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+
+
+  <section class="ta-formats" id="formats">
+  <div class="ta-formats__container">
+    <header class="ta-formats__head">
+      <h2 class="ta-formats__title">Форматы путешествий</h2>
+      <p class="ta-formats__subtitle">От спокойного пляжного отдыха до экстремальных экспедиций</p>
+    </header>
+
+    <div class="ta-formats__grid">
+      <!-- 1 -->
+      <article class="ta-format-card">
+        <div class="ta-format-card__iconWrap" aria-hidden="true">
+          <!-- palm -->
+          <svg class="ta-ico" viewBox="0 0 24 24">
+            <path d="M12 21v-7"/>
+            <path d="M12 14c-1.2-1.6-3.6-3.5-7-3 1-2.9 4.2-4.5 7.7-3.6"/>
+            <path d="M12 14c1.2-1.6 3.6-3.5 7-3-1-2.9-4.2-4.5-7.7-3.6"/>
+            <path d="M12 14c.2-2.8 1.5-6.6 5.8-7-1.4 2.9-3.8 4.2-5.8 4.6"/>
+            <path d="M12 14c-.2-2.8-1.5-6.6-5.8-7 1.4 2.9 3.8 4.2 5.8 4.6"/>
+            <path d="M9 21h6"/>
+          </svg>
+        </div>
+        <h3 class="ta-format-card__title">Пляжный отдых</h3>
+        <p class="ta-format-card__text">Лучшие курорты и частные пляжи</p>
+      </article>
+
+      <!-- 2 -->
+      <article class="ta-format-card">
+        <div class="ta-format-card__iconWrap" aria-hidden="true">
+          <!-- heart -->
+          <svg class="ta-ico" viewBox="0 0 24 24">
+            <path d="M12 20.4s-7.6-4.6-9.4-9.2C1.5 7.6 3.7 5.6 6.5 5.6c1.9 0 3.2 1 3.9 2.2.7-1.2 2-2.2 3.9-2.2 2.8 0 5 2 3.9 5.6-1.8 4.6-9.2 9.2-9.2 9.2Z"/>
+          </svg>
+        </div>
+        <h3 class="ta-format-card__title">Медовый месяц</h3>
+        <p class="ta-format-card__text">Романтика в райских уголках мира</p>
+      </article>
+
+      <!-- 3 -->
+      <article class="ta-format-card">
+        <div class="ta-format-card__iconWrap" aria-hidden="true">
+          <!-- fork & knife -->
+          <svg class="ta-ico" viewBox="0 0 24 24">
+            <path d="M7 3v7"/>
+            <path d="M5 3v7"/>
+            <path d="M9 3v7"/>
+            <path d="M5 10c0 2 1.3 3.5 3 3.5S11 12 11 10"/>
+            <path d="M15 3v9c0 1.4-1 2.5-2.3 2.8"/>
+            <path d="M19 3v18"/>
+          </svg>
+        </div>
+        <h3 class="ta-format-card__title">Гастрономические туры</h3>
+        <p class="ta-format-card__text">Кулинарные открытия и Мишлен</p>
+      </article>
+
+      <!-- 4 -->
+      <article class="ta-format-card">
+        <div class="ta-format-card__iconWrap" aria-hidden="true">
+          <!-- safari / mountain -->
+          <svg class="ta-ico" viewBox="0 0 24 24">
+            <path d="M4 20h16"/>
+            <path d="M6 20l6-11 6 11"/>
+            <path d="M10.7 14.5l1.3-2.5 3 5"/>
+          </svg>
+        </div>
+        <h3 class="ta-format-card__title">Сафари и экспедиции</h3>
+        <p class="ta-format-card__text">Приключения в дикой природе</p>
+      </article>
+
+      <!-- 5 -->
+      <article class="ta-format-card">
+        <div class="ta-format-card__iconWrap" aria-hidden="true">
+          <!-- mountain (ski resorts) -->
+          <svg class="ta-ico" viewBox="0 0 24 24">
+            <path d="M3 20h18"/>
+            <path d="M6 20l6-12 6 12"/>
+            <path d="M9.5 14l2.5-5 4 8"/>
+          </svg>
+        </div>
+        <h3 class="ta-format-card__title">Горнолыжные курорты</h3>
+        <p class="ta-format-card__text">Премиальные склоны и шале</p>
+      </article>
+
+      <!-- 6 -->
+      <article class="ta-format-card">
+        <div class="ta-format-card__iconWrap" aria-hidden="true">
+          <!-- sparkles -->
+          <svg class="ta-ico" viewBox="0 0 24 24">
+            <path d="M12 3l.8 3.1c.3 1.2 1.2 2.1 2.4 2.4L18 9l-2.8.5c-1.2.2-2.1 1.2-2.4 2.4L12 15l-.8-3.1c-.3-1.2-1.2-2.1-2.4-2.4L6 9l2.8-.5c1.2-.2 2.1-1.2 2.4-2.4L12 3Z"/>
+            <path d="M19 13l.4 1.6c.16.6.62 1.06 1.22 1.22L22 16l-1.38.18c-.6.08-1.06.62-1.22 1.22L19 19l-.4-1.6c-.16-.6-.62-1.06-1.22-1.22L16 16l1.38-.18c.6-.08 1.06-.62 1.22-1.22L19 13Z"/>
+          </svg>
+        </div>
+        <h3 class="ta-format-card__title">Ретриты и SPA</h3>
+        <p class="ta-format-card__text">Перезагрузка и wellness</p>
+      </article>
+
+      <!-- 7 -->
+      <article class="ta-format-card">
+        <div class="ta-format-card__iconWrap" aria-hidden="true">
+          <!-- yacht / cruise -->
+          <svg class="ta-ico" viewBox="0 0 24 24">
+            <path d="M7 10V6.5c0-1.1.9-2 2-2h6c1.1 0 2 .9 2 2V10"/>
+            <path d="M6 10h12"/>
+            <path d="M10 10v3"/>
+            <path d="M14 10v3"/>
+            <path d="M4 18l3-3h10l3 3"/>
+            <path d="M4 18h16"/>
+            <path d="M7 21h10"/>
+          </svg>
+        </div>
+        <h3 class="ta-format-card__title">Яхты и круизы</h3>
+        <p class="ta-format-card__text">Морские путешествия класса люкс</p>
+      </article>
+
+      <!-- 8 -->
+      <article class="ta-format-card">
+        <div class="ta-format-card__iconWrap" aria-hidden="true">
+          <!-- corporate / people -->
+          <svg class="ta-ico" viewBox="0 0 24 24">
+            <path d="M8 11.8c1.6 0 2.9-1.3 2.9-2.9S9.6 6 8 6 5.1 7.3 5.1 8.9s1.3 2.9 2.9 2.9Z"/>
+            <path d="M16 11.1c1.5 0 2.7-1.2 2.7-2.7S17.5 5.7 16 5.7 13.3 6.9 13.3 8.4s1.2 2.7 2.7 2.7Z"/>
+            <path d="M3.7 20c.35-2.8 2.8-4.6 5.4-4.6S14.1 17.2 14.4 20"/>
+            <path d="M13 20c.25-2.1 1.9-3.6 4-3.6 2.1 0 3.6 1.1 4 3.6"/>
+          </svg>
+        </div>
+        <h3 class="ta-format-card__title">Корпоративные поездки</h3>
+        <p class="ta-format-card__text">Incentive-туры для команд</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+
+
+<section class="ta-services" id="services">
+  <div class="ta-services__container">
+    <header class="ta-services__head">
+      <h2 class="ta-services__title">Наши услуги</h2>
+      <p class="ta-services__subtitle">Полный спектр услуг для комфортного путешествия</p>
+    </header>
+
+    <div class="ta-services__grid">
+      <!-- 1 -->
+      <article class="ta-service-card">
+        <div class="ta-service-card__iconWrap" aria-hidden="true">
+          <!-- plane -->
+          <svg class="ta-svc-ico" viewBox="0 0 24 24">
+            <path d="M21 16l-8.2-2.3L6.3 20l-1.3-.8 4.6-7.4L3 9.8V8.3l7.5 1.2L16.8 3H18l-2.2 8.6L21 14v2Z"/>
+          </svg>
+        </div>
+        <h3 class="ta-service-card__label">Авиабилеты</h3>
+      </article>
+
+      <!-- 2 -->
+      <article class="ta-service-card">
+        <div class="ta-service-card__iconWrap" aria-hidden="true">
+          <!-- transfers (suitcase) -->
+          <svg class="ta-svc-ico" viewBox="0 0 24 24">
+            <path d="M9 7V6a3 3 0 0 1 6 0v1"/>
+            <path d="M7 7h10a2 2 0 0 1 2 2v9a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V9a2 2 0 0 1 2-2Z"/>
+            <path d="M9 12h6"/>
+            <path d="M12 11v2"/>
+          </svg>
+        </div>
+        <h3 class="ta-service-card__label">Трансферы</h3>
+      </article>
+
+      <!-- 3 -->
+      <article class="ta-service-card">
+        <div class="ta-service-card__iconWrap" aria-hidden="true">
+          <!-- palm -->
+          <svg class="ta-svc-ico" viewBox="0 0 24 24">
+            <path d="M12 21v-7"/>
+            <path d="M12 14c-1.2-1.6-3.6-3.5-7-3 1-2.9 4.2-4.5 7.7-3.6"/>
+            <path d="M12 14c1.2-1.6 3.6-3.5 7-3-1-2.9-4.2-4.5-7.7-3.6"/>
+            <path d="M12 14c.2-2.8 1.5-6.6 5.8-7-1.4 2.9-3.8 4.2-5.8 4.6"/>
+            <path d="M12 14c-.2-2.8-1.5-6.6-5.8-7 1.4 2.9 3.8 4.2 5.8 4.6"/>
+            <path d="M9 21h6"/>
+          </svg>
+        </div>
+        <h3 class="ta-service-card__label">Организация<br/>путешествий</h3>
+      </article>
+
+      <!-- 4 -->
+      <article class="ta-service-card">
+        <div class="ta-service-card__iconWrap" aria-hidden="true">
+          <!-- people -->
+          <svg class="ta-svc-ico" viewBox="0 0 24 24">
+            <path d="M8 12c1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3 1.3 3 3 3Z"/>
+            <path d="M16 11.2c1.6 0 2.8-1.2 2.8-2.8S17.6 5.6 16 5.6s-2.8 1.2-2.8 2.8 1.2 2.8 2.8 2.8Z"/>
+            <path d="M3.6 20c.35-2.8 2.8-4.6 5.4-4.6S14.1 17.2 14.4 20"/>
+            <path d="M13 20c.25-2.1 1.9-3.6 4-3.6 2.1 0 3.6 1.1 4 3.6"/>
+          </svg>
+        </div>
+        <h3 class="ta-service-card__label">Корпоративные<br/>поездки</h3>
+      </article>
+
+      <!-- 5 -->
+      <article class="ta-service-card">
+        <div class="ta-service-card__iconWrap" aria-hidden="true">
+          <!-- clock -->
+          <svg class="ta-svc-ico" viewBox="0 0 24 24">
+            <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"/>
+            <path d="M12 7v5l3 2"/>
+          </svg>
+        </div>
+        <h3 class="ta-service-card__label">Сервис 24/7</h3>
+      </article>
+
+      <!-- 6 -->
+      <article class="ta-service-card">
+        <div class="ta-service-card__iconWrap" aria-hidden="true">
+          <!-- shield -->
+          <svg class="ta-svc-ico" viewBox="0 0 24 24">
+            <path d="M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6l7-3Z"/>
+            <path d="M9.5 12.2l1.7 1.7 3.6-3.6"/>
+          </svg>
+        </div>
+        <h3 class="ta-service-card__label">Визовая поддержка</h3>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="ta-dest" id="geo">
+  <div class="ta-dest__container">
+    <header class="ta-dest__head">
+      <h2 class="ta-dest__title">Куда я организую путешествия</h2>
+      <p class="ta-dest__subtitle">Работаю с лучшими направлениями по всему миру</p>
+    </header>
+
+    <div class="ta-dest__grid">
+      <!-- 1 -->
+      <a class="ta-destCard" href="#" aria-label="Мальдивы">
+        <img class="ta-destCard__img" alt="Мальдивы" src="https://source.unsplash.com/1600x900/?maldives,overwater,villa,resort" />
+        <div class="ta-destCard__overlay"></div>
+        <div class="ta-destCard__content">
+          <div class="ta-destCard__row">
+            <span class="ta-pin" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z"/>
+                <path d="M12 10.5a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4Z"/>
+              </svg>
+            </span>
+            <h3 class="ta-destCard__name">Мальдивы</h3>
+          </div>
+          <p class="ta-destCard__desc">Виллы на воде, идеальный медовый месяц</p>
+        </div>
+      </a>
+
+      <!-- 2 -->
+      <a class="ta-destCard" href="#" aria-label="ОАЭ">
+        <img class="ta-destCard__img" alt="ОАЭ" src="https://source.unsplash.com/1600x900/?dubai,uae,skyline,city" />
+        <div class="ta-destCard__overlay"></div>
+        <div class="ta-destCard__content">
+          <div class="ta-destCard__row">
+            <span class="ta-pin" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z"/>
+                <path d="M12 10.5a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4Z"/>
+              </svg>
+            </span>
+            <h3 class="ta-destCard__name">ОАЭ</h3>
+          </div>
+          <p class="ta-destCard__desc">Роскошь Дубая, пустынные приключения</p>
+        </div>
+      </a>
+
+      <!-- 3 -->
+      <a class="ta-destCard" href="#" aria-label="Европа">
+        <img class="ta-destCard__img" alt="Европа" src="https://source.unsplash.com/1600x900/?europe,city,oldtown,street" />
+        <div class="ta-destCard__overlay"></div>
+        <div class="ta-destCard__content">
+          <div class="ta-destCard__row">
+            <span class="ta-pin" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z"/>
+                <path d="M12 10.5a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4Z"/>
+              </svg>
+            </span>
+            <h3 class="ta-destCard__name">Европа</h3>
+          </div>
+          <p class="ta-destCard__desc">Культурные маршруты, гастрономия, шопинг</p>
+        </div>
+      </a>
+
+      <!-- 4 -->
+      <a class="ta-destCard" href="#" aria-label="Япония">
+        <img class="ta-destCard__img" alt="Япония" src="https://source.unsplash.com/1600x900/?kyoto,japan,temple,street" />
+        <div class="ta-destCard__overlay"></div>
+        <div class="ta-destCard__content">
+          <div class="ta-destCard__row">
+            <span class="ta-pin" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z"/>
+                <path d="M12 10.5a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4Z"/>
+              </svg>
+            </span>
+            <h3 class="ta-destCard__name">Япония</h3>
+          </div>
+          <p class="ta-destCard__desc">Гастрономия, культура, городские маршруты</p>
+        </div>
+      </a>
+
+      <!-- 5 -->
+      <a class="ta-destCard" href="#" aria-label="Сейшелы">
+        <img class="ta-destCard__img" alt="Сейшелы" src="https://source.unsplash.com/1600x900/?seychelles,beach,palm,lagoon" />
+        <div class="ta-destCard__overlay"></div>
+        <div class="ta-destCard__content">
+          <div class="ta-destCard__row">
+            <span class="ta-pin" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z"/>
+                <path d="M12 10.5a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4Z"/>
+              </svg>
+            </span>
+            <h3 class="ta-destCard__name">Сейшелы</h3>
+          </div>
+          <p class="ta-destCard__desc">Уединённые острова, дикая природа</p>
+        </div>
+      </a>
+
+      <!-- 6 -->
+      <a class="ta-destCard" href="#" aria-label="Африка">
+        <img class="ta-destCard__img" alt="Африка" src="https://source.unsplash.com/1600x900/?africa,safari,jeep,sunset" />
+        <div class="ta-destCard__overlay"></div>
+        <div class="ta-destCard__content">
+          <div class="ta-destCard__row">
+            <span class="ta-pin" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z"/>
+                <path d="M12 10.5a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4Z"/>
+              </svg>
+            </span>
+            <h3 class="ta-destCard__name">Африка</h3>
+          </div>
+          <p class="ta-destCard__desc">Сафари, океан, экзотика</p>
+        </div>
+      </a>
+
+      <!-- 7 -->
+      <a class="ta-destCard" href="#" aria-label="Турция">
+        <img class="ta-destCard__img" alt="Турция" src="https://source.unsplash.com/1600x900/?istanbul,mosque,turkey" />
+        <div class="ta-destCard__overlay"></div>
+        <div class="ta-destCard__content">
+          <div class="ta-destCard__row">
+            <span class="ta-pin" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z"/>
+                <path d="M12 10.5a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4Z"/>
+              </svg>
+            </span>
+            <h3 class="ta-destCard__name">Турция</h3>
+          </div>
+          <p class="ta-destCard__desc">Море, история, стильный отдых</p>
+        </div>
+      </a>
+
+      <!-- 8 -->
+      <a class="ta-destCard" href="#" aria-label="Китай">
+        <img class="ta-destCard__img" alt="Китай" src="https://source.unsplash.com/1600x900/?china,great-wall,mountains" />
+        <div class="ta-destCard__overlay"></div>
+        <div class="ta-destCard__content">
+          <div class="ta-destCard__row">
+            <span class="ta-pin" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z"/>
+                <path d="M12 10.5a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4Z"/>
+              </svg>
+            </span>
+            <h3 class="ta-destCard__name">Китай</h3>
+          </div>
+          <p class="ta-destCard__desc">Мегаполисы, природа, впечатления</p>
+        </div>
+      </a>
+
+      <!-- 9 -->
+      <a class="ta-destCard" href="#" aria-label="Россия">
+        <img class="ta-destCard__img" alt="Россия" src="https://source.unsplash.com/1600x900/?russia,moscow,st-basil" />
+        <div class="ta-destCard__overlay"></div>
+        <div class="ta-destCard__content">
+          <div class="ta-destCard__row">
+            <span class="ta-pin" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z"/>
+                <path d="M12 10.5a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4Z"/>
+              </svg>
+            </span>
+            <h3 class="ta-destCard__name">Россия</h3>
+          </div>
+          <p class="ta-destCard__desc">Маршруты по городам и природе</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="ta-why" id="about">
+  <div class="ta-why__container">
+    <header class="ta-why__head">
+      <h2 class="ta-why__title">Почему со мной удобно</h2>
+      <p class="ta-why__subtitle">Беру на себя все заботы, чтобы вы наслаждались отдыхом</p>
+    </header>
+
+    <div class="ta-why__grid">
+      <!-- 1 -->
+      <div class="ta-whyItem">
+        <div class="ta-whyItem__icon" aria-hidden="true">
+          <!-- clock -->
+          <svg class="ta-whyIco" viewBox="0 0 24 24">
+            <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"/>
+            <path d="M12 7v5l3 2"/>
+          </svg>
+        </div>
+        <div class="ta-whyItem__text">
+          <h3 class="ta-whyItem__title">Экономия времени</h3>
+          <p class="ta-whyItem__desc">Беру на себя все задачи от подбора отеля до трансферов</p>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="ta-whyItem">
+        <div class="ta-whyItem__icon" aria-hidden="true">
+          <!-- star -->
+          <svg class="ta-whyIco" viewBox="0 0 24 24">
+            <path d="M12 3.6l2.3 4.7 5.2.8-3.8 3.7.9 5.2-4.6-2.4-4.6 2.4.9-5.2-3.8-3.7 5.2-.8L12 3.6Z"/>
+          </svg>
+        </div>
+        <div class="ta-whyItem__text">
+          <h3 class="ta-whyItem__title">Индивидуальный подход</h3>
+          <p class="ta-whyItem__desc">Маршруты под ваш стиль жизни, а не по шаблону</p>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="ta-whyItem">
+        <div class="ta-whyItem__icon" aria-hidden="true">
+          <!-- check in circle -->
+          <svg class="ta-whyIco" viewBox="0 0 24 24">
+            <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"/>
+            <path d="M8.7 12.2l2 2 4.6-4.6"/>
+          </svg>
+        </div>
+        <div class="ta-whyItem__text">
+          <h3 class="ta-whyItem__title">Проверенное качество</h3>
+          <p class="ta-whyItem__desc">Только партнёры и отели с безупречной репутацией</p>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="ta-whyItem">
+        <div class="ta-whyItem__icon" aria-hidden="true">
+          <!-- chat -->
+          <svg class="ta-whyIco" viewBox="0 0 24 24">
+            <path d="M20 12c0 4.418-3.582 8-8 8a8.96 8.96 0 0 1-3.6-.75L4 20l.9-3.2A7.96 7.96 0 0 1 4 12c0-4.418 3.582-8 8-8s8 3.582 8 8Z"/>
+          </svg>
+        </div>
+        <div class="ta-whyItem__text">
+          <h3 class="ta-whyItem__title">Сопровождение 24/7</h3>
+          <p class="ta-whyItem__desc">На связи на протяжении всей поездки</p>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="ta-whyItem">
+        <div class="ta-whyItem__icon" aria-hidden="true">
+          <!-- shield -->
+          <svg class="ta-whyIco" viewBox="0 0 24 24">
+            <path d="M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6l7-3Z"/>
+          </svg>
+        </div>
+        <div class="ta-whyItem__text">
+          <h3 class="ta-whyItem__title">Конфиденциальность</h3>
+          <p class="ta-whyItem__desc">Полная безопасность ваших данных и запросов</p>
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="ta-whyItem">
+        <div class="ta-whyItem__icon" aria-hidden="true">
+          <!-- sparkles -->
+          <svg class="ta-whyIco" viewBox="0 0 24 24">
+            <path d="M12 3l.8 3.1c.3 1.2 1.2 2.1 2.4 2.4L18 9l-2.8.5c-1.2.2-2.1 1.2-2.4 2.4L12 15l-.8-3.1c-.3-1.2-1.2-2.1-2.4-2.4L6 9l2.8-.5c1.2-.2 2.1-1.2 2.4-2.4L12 3Z"/>
+            <path d="M19 13l.4 1.6c.16.6.62 1.06 1.22 1.22L22 16l-1.38.18c-.6.08-1.06.62-1.22 1.22L19 19l-.4-1.6c-.16-.6-.62-1.06-1.22-1.22L16 16l1.38-.18c.6-.08 1.06-.62 1.22-1.22L19 13Z"/>
+          </svg>
+        </div>
+        <div class="ta-whyItem__text">
+          <h3 class="ta-whyItem__title">Продуманные детали</h3>
+          <p class="ta-whyItem__desc">Рестораны, билеты, активности, special requests</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<section class="ta-steps" id="process">
+  <div class="ta-steps__container">
+    <header class="ta-steps__head">
+      <h2 class="ta-steps__title">Как проходит работа</h2>
+      <p class="ta-steps__subtitle">Простой и понятный процесс от заявки до возвращения домой</p>
+    </header>
+
+    <div class="ta-steps__list">
+      <div class="ta-step">
+        <div class="ta-step__num">01</div>
+        <div class="ta-step__body">
+          <h3 class="ta-step__title">Заявка</h3>
+          <p class="ta-step__text">Вы заполняете короткую форму или пишете в мессенджер</p>
+        </div>
+      </div>
+
+      <div class="ta-step">
+        <div class="ta-step__num">02</div>
+        <div class="ta-step__body">
+          <h3 class="ta-step__title">Звонок / бриф</h3>
+          <p class="ta-step__text">Обсуждаем пожелания, бюджет, даты, формат отдыха</p>
+        </div>
+      </div>
+
+      <div class="ta-step">
+        <div class="ta-step__num">03</div>
+        <div class="ta-step__body">
+          <h3 class="ta-step__title">Концепция</h3>
+          <p class="ta-step__text">Предлагаю варианты маршрутов и отелей</p>
+        </div>
+      </div>
+
+      <div class="ta-step">
+        <div class="ta-step__num">04</div>
+        <div class="ta-step__body">
+          <h3 class="ta-step__title">Организация</h3>
+          <p class="ta-step__text">Бронирования, перелёты, трансферы, доп. сервисы</p>
+        </div>
+      </div>
+
+      <div class="ta-step">
+        <div class="ta-step__num">05</div>
+        <div class="ta-step__body">
+          <h3 class="ta-step__title">Сопровождение</h3>
+          <p class="ta-step__text">Остаюсь с вами на связи до возвращения домой</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<section class="ta-cases" id="reviews">
+  <div class="ta-cases__container">
+    <header class="ta-cases__head">
+      <h2 class="ta-cases__title">Кейсы путешествий</h2>
+      <p class="ta-cases__subtitle">Примеры организованных поездок</p>
+    </header>
+
+    <div class="ta-cases__grid">
+      <!-- Card 1 -->
+      <article class="ta-case">
+        <h3 class="ta-case__title">Италия, 10 дней</h3>
+
+        <div class="ta-case__tags">
+          <span class="ta-tag ta-tag--soft">Семейное путешествие</span>
+          <span class="ta-tag ta-tag--gold">Premium</span>
+        </div>
+
+        <ul class="ta-case__list">
+          <li class="ta-case__item">Частная вилла в Тоскане с панорамным видом</li>
+          <li class="ta-case__item">Экскурсии по винодельням с дегустациями</li>
+          <li class="ta-case__item">Кулинарные мастер-классы от шеф-повара</li>
+          <li class="ta-case__item">Трансферы на премиум-авто с водителем</li>
+          <li class="ta-case__item">Столики в мишленовских ресторанах</li>
+        </ul>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="ta-case ta-case--shadow">
+        <h3 class="ta-case__title">Мальдивы, 7 дней</h3>
+
+        <div class="ta-case__tags">
+          <span class="ta-tag ta-tag--soft">Медовый месяц</span>
+          <span class="ta-tag ta-tag--gold">Luxury</span>
+        </div>
+
+        <ul class="ta-case__list">
+          <li class="ta-case__item">Вилла на воде с частным бассейном</li>
+          <li class="ta-case__item">Романтический ужин на закате на яхте</li>
+          <li class="ta-case__item">SPA-процедуры для двоих</li>
+          <li class="ta-case__item">Подводная фотосессия</li>
+          <li class="ta-case__item">Трансфер на гидросамолёте</li>
+        </ul>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="ta-case">
+        <h3 class="ta-case__title">Япония, 14 дней</h3>
+
+        <div class="ta-case__tags">
+          <span class="ta-tag ta-tag--soft">Гастрономический тур</span>
+          <span class="ta-tag ta-tag--gold">Premium</span>
+        </div>
+
+        <ul class="ta-case__list">
+          <li class="ta-case__item">Токио, Киото, Осака: лучшие рестораны</li>
+          <li class="ta-case__item">Участие в чайной церемонии</li>
+          <li class="ta-case__item">Визит на рыбный рынок Цукидзи</li>
+          <li class="ta-case__item">Ночёвка в традиционном рёкане</li>
+          <li class="ta-case__item">JR Pass первого класса</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="ta-rev" id="testimonials">
+  <div class="ta-rev__container">
+    <header class="ta-rev__head">
+      <h2 class="ta-rev__title">Отзывы клиентов</h2>
+      <p class="ta-rev__subtitle">Что говорят те, кто уже путешествовал со мной</p>
+    </header>
+
+    <div class="ta-rev__grid">
+      <!-- 1 -->
+      <article class="ta-revCard">
+        <div class="ta-stars" aria-label="Оценка 5 из 5">
+          <span class="ta-star" aria-hidden="true"></span>
+          <span class="ta-star" aria-hidden="true"></span>
+          <span class="ta-star" aria-hidden="true"></span>
+          <span class="ta-star" aria-hidden="true"></span>
+          <span class="ta-star" aria-hidden="true"></span>
+        </div>
+
+        <p class="ta-revCard__text">
+          “Это был наш идеальный медовый месяц! Каждая деталь была продумана до мелочей.
+          Особенно запомнился романтический ужин на закате, который был организован как
+          сюрприз. Спасибо за заботу и внимание!”
+        </p>
+
+        <div class="ta-revCard__divider"></div>
+
+        <div class="ta-revCard__meta">
+          <div class="ta-revCard__name">Анна М.</div>
+          <div class="ta-revCard__place">Мальдивы</div>
+        </div>
+      </article>
+
+      <!-- 2 -->
+      <article class="ta-revCard">
+        <div class="ta-stars" aria-label="Оценка 5 из 5">
+          <span class="ta-star" aria-hidden="true"></span>
+          <span class="ta-star" aria-hidden="true"></span>
+          <span class="ta-star" aria-hidden="true"></span>
+          <span class="ta-star" aria-hidden="true"></span>
+          <span class="ta-star" aria-hidden="true"></span>
+        </div>
+
+        <p class="ta-revCard__text">
+          “Впервые путешествовал с полным сопровождением. Это невероятное ощущение —
+          просто наслаждаться отдыхом, зная, что все вопросы решаются за тебя.
+          Винные туры в Тоскане были выше всяких похвал!”
+        </p>
+
+        <div class="ta-revCard__divider"></div>
+
+        <div class="ta-revCard__meta">
+          <div class="ta-revCard__name">Дмитрий К.</div>
+          <div class="ta-revCard__place">Италия</div>
+        </div>
+      </article>
+
+      <!-- 3 -->
+      <article class="ta-revCard">
+        <div class="ta-stars" aria-label="Оценка 5 из 5">
+          <span class="ta-star" aria-hidden="true"></span>
+          <span class="ta-star" aria-hidden="true"></span>
+          <span class="ta-star" aria-hidden="true"></span>
+          <span class="ta-star" aria-hidden="true"></span>
+          <span class="ta-star" aria-hidden="true"></span>
+        </div>
+
+        <p class="ta-revCard__text">
+          “Организация путешествия была безупречной. Все рестораны, отели, маршруты —
+          всё подобрано идеально под наши интересы. Особенно ценим, что всегда можно было
+          связаться и что-то скорректировать.”
+        </p>
+
+        <div class="ta-revCard__divider"></div>
+
+        <div class="ta-revCard__meta">
+          <div class="ta-revCard__name">Елена и Сергей</div>
+          <div class="ta-revCard__place">Япония</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="ta-about" id="about">
+  <div class="ta-about__container">
+    <div class="ta-about__grid">
+      <!-- LEFT: IMAGE -->
+      <div class="ta-about__photo">
+        <img src="img1.jpg" alt="О нас" />
+      </div>
+
+      <!-- RIGHT: TEXT -->
+      <div class="ta-about__content">
+        <h2 class="ta-about__title">О нас</h2>
+
+        <div class="ta-about__text">
+          <p>
+            Я Ирина - основатель и владелец компании Тревел Авеню. За 12+ лет в индустрии
+            премиального туризма мы организовали сотни путешествий в 40+ странах мира.
+            Моя философия проста: каждая поездка должна быть уникальной и безупречной.
+          </p>
+
+          <p>
+            Мы не работаем по шаблонам. Вместо этого мы внимательно слушаем, что важно
+            именно для вас, и создаем маршрут, который идеально подходит под ваш стиль
+            жизни и ожидания.
+          </p>
+
+          <p>
+            Наш фокус — премиальные путешествия, где важна каждая деталь. От выбора отеля
+            до бронирования столика в ресторане с мишленовской звездой — мы позаботимся обо
+            всём. Тревел Авеню - это команда профессиональных тревел-консьержей, которые
+            создают для Вас идеальные путешествия.
+          </p>
+        </div>
+
+        <div class="ta-about__stats">
+          <div class="ta-stat">
+            <div class="ta-stat__num">10+</div>
+            <div class="ta-stat__label">лет опыта</div>
+          </div>
+
+          <div class="ta-stat">
+            <div class="ta-stat__num">40+</div>
+            <div class="ta-stat__label">стран</div>
+          </div>
+
+          <div class="ta-stat">
+            <div class="ta-stat__num">500+</div>
+            <div class="ta-stat__label">поездок</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<section class="ta-faq" id="faq">
+  <div class="ta-faq__container">
+    <header class="ta-faq__head">
+      <h2 class="ta-faq__title">Частые вопросы</h2>
+      <p class="ta-faq__subtitle">Ответы на вопросы, которые чаще всего задают</p>
+    </header>
+
+    <div class="ta-faq__list">
+      <article class="ta-faqCard">
+        <h3 class="ta-faqCard__q">Как строится работа и оплата?</h3>
+        <p class="ta-faqCard__a">
+          После согласования концепции путешествия я выставляю счёт на организацию. Оплата происходит
+          в два этапа: 50% при бронировании и 50% за 30 дней до поездки. Все расходы прозрачны и
+          обсуждаются заранее.
+        </p>
+      </article>
+
+      <article class="ta-faqCard">
+        <h3 class="ta-faqCard__q">С какими бюджетами вы работаете?</h3>
+        <p class="ta-faqCard__a">
+          Я специализируюсь на премиальных путешествиях. Минимальный бюджет зависит от направления
+          и формата, но обычно начинается от 5000€ на человека за недельную поездку.
+        </p>
+      </article>
+
+      <article class="ta-faqCard">
+        <h3 class="ta-faqCard__q">Можно ли учесть особые запросы?</h3>
+        <p class="ta-faqCard__a">
+          Конечно! Я работаю с особенностями питания, медицинскими требованиями, путешествиями
+          с детьми и любыми другими запросами. Индивидуальный подход — основа моей работы.
+        </p>
+      </article>
+
+      <article class="ta-faqCard">
+        <h3 class="ta-faqCard__q">Вы работаете только с индивидуальными или и с группами?</h3>
+        <p class="ta-faqCard__a">
+          Я организую как индивидуальные поездки, так и групповые — семейные путешествия,
+          корпоративные выезды, incentive-туры для компаний до 20 человек.
+        </p>
+      </article>
+
+      <article class="ta-faqCard">
+        <h3 class="ta-faqCard__q">Что делать, если во время поездки что-то пойдёт не по плану?</h3>
+        <p class="ta-faqCard__a">
+          Я на связи 24/7 на протяжении всей поездки. Любая ситуация решается оперативно —
+          у меня есть проверенные партнёры в каждом направлении, которые помогут в любой момент.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="ta-lead" id="lead">
+  <div class="ta-lead__container">
+    <header class="ta-lead__head">
+      <h2 class="ta-lead__title">Готовы к следующему<br />путешествию?</h2>
+      <p class="ta-lead__subtitle">
+        Оставьте заявку, и я свяжусь с вами в течение 24 часов, чтобы обсудить<br />
+        детали вашего идеального отдыха
+      </p>
+    </header>
+
+    <form class="ta-form" id="leadForm" novalidate>
+      <div class="ta-field">
+        <label class="ta-label" for="name">Ваше имя</label>
+        <input class="ta-input" id="name" name="name" type="text" placeholder="Как к вам обращаться?" />
+        <div class="ta-error" data-error-for="name"></div>
+      </div>
+
+      <div class="ta-field">
+        <label class="ta-label" for="contact">Контакт (WhatsApp / Telegram / телефон)</label>
+        <input class="ta-input" id="contact" name="contact" type="text" placeholder="+7 (___) ___-__-__ или @username" />
+        <div class="ta-error" data-error-for="contact"></div>
+      </div>
+
+      <div class="ta-field">
+        <label class="ta-label" for="where">Куда хотите поехать</label>
+        <input class="ta-input" id="where" name="where" type="text" placeholder="Страна или регион" />
+        <div class="ta-error" data-error-for="where"></div>
+      </div>
+
+      <div class="ta-field">
+        <label class="ta-label" for="details">Примерные даты и формат поездки</label>
+        <textarea class="ta-textarea" id="details" name="details" rows="4"
+          placeholder="Например: конец мая, 10 дней, пляжный отдых для двоих"></textarea>
+        <div class="ta-error" data-error-for="details"></div>
+      </div>
+
+      <div class="ta-consent">
+        <label class="ta-check">
+          <input class="ta-check__input" id="consent" name="consent" type="checkbox" />
+          <span class="ta-check__ui" aria-hidden="true"></span>
+          <span class="ta-check__text">
+            Я согласен(а) на обработку персональных данных и получение информации о путешествиях
+          </span>
+        </label>
+        <div class="ta-error" data-error-for="consent"></div>
+      </div>
+
+      <button class="ta-btn" type="submit" id="leadSubmit">Отправить заявку</button>
+
+      <div class="ta-success" id="leadSuccess" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+
+<footer class="ta-footer" id="contacts">
+  <div class="ta-footer__container">
+    <div class="ta-footer__top">
+      <!-- LEFT -->
+      <div class="ta-footer__brand">
+        <div class="ta-footer__logo">Travel Avenue</div>
+        <div class="ta-footer__tagline">
+          Создаю премиальные путешествия под ключ с заботой о каждой детали
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="ta-footer__contacts">
+        <div class="ta-footer__title">Контакты</div>
+
+        <a class="ta-footer__link" href="tel:+79119269863">
+          <span class="ta-footer__ico" aria-hidden="true">
+            <!-- phone -->
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+              <path d="M6.5 3.8c.5-.5 1.3-.5 1.8 0l2 2c.5.5.5 1.3 0 1.8l-1.1 1.1c-.3.3-.4.8-.2 1.2 1 2 2.7 3.7 4.7 4.7.4.2.9.1 1.2-.2l1.1-1.1c.5-.5 1.3-.5 1.8 0l2 2c.5.5.5 1.3 0 1.8l-1 1c-.8.8-2 1.1-3.1.8-6.2-1.7-11.1-6.6-12.8-12.8-.3-1.1 0-2.3.8-3.1l1-1z"
+                    stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>+7 911 926 9863</span>
+        </a>
+
+        <a class="ta-footer__link" href="mailto:TravelAvenue@yandex.ru">
+          <span class="ta-footer__ico" aria-hidden="true">
+            <!-- mail -->
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+              <path d="M4.5 7.5c0-1.1.9-2 2-2h11c1.1 0 2 .9 2 2v9c0 1.1-.9 2-2 2h-11c-1.1 0-2-.9-2-2v-9z"
+                    stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M6.5 8.2l5.2 3.9c.2.2.6.2.8 0l5-3.9"
+                    stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>TravelAvenue@yandex.ru</span>
+        </a>
+
+        <div class="ta-footer__social">
+          <!-- WhatsApp -->
+          <a class="ta-socialBtn" href="#" aria-label="WhatsApp" title="WhatsApp">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+              <path d="M12 21c-1.6 0-3.1-.4-4.4-1.1L4 21l1.1-3.3A8.8 8.8 0 0 1 3.3 12 8.7 8.7 0 0 1 12 3.3 8.7 8.7 0 0 1 20.7 12 8.7 8.7 0 0 1 12 21z"
+                    stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M9.2 8.8c.2-.4.5-.4.7-.4h.6c.2 0 .4 0 .5.4l.7 1.7c.1.3.1.6-.1.8l-.5.5c-.2.2-.2.5-.1.7.6 1.1 1.6 2.1 2.7 2.7.2.1.5.1.7-.1l.5-.5c.2-.2.5-.2.8-.1l1.7.7c.4.2.4.4.4.5v.6c0 .2 0 .5-.4.7-.4.3-1.3.6-2.4.3-1.7-.5-3.9-2.1-5.5-3.7-1.6-1.6-3.2-3.8-3.7-5.5-.3-1.1 0-2 .3-2.4z"
+                    stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+
+          <!-- Telegram -->
+          <a class="ta-socialBtn" href="#" aria-label="Telegram" title="Telegram">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+              <path d="M20.6 4.7L3.9 11.2c-.8.3-.8 1.4 0 1.7l4.2 1.3 1.6 5.2c.2.7 1.1.9 1.6.4l2.4-2.4 4.6 3.3c.6.4 1.5.1 1.7-.6l2.3-14.1c.1-.9-.7-1.6-1.7-1.3z"
+                    stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M8.1 14.2l9.9-7"
+                    stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ta-footer__bottom">
+      <div class="ta-footer__line"></div>
+      <div class="ta-footer__copy">© 2025 Travel Avenue. Все права защищены.</div>
+    </div>
+  </div>
+</footer>
+
+
+
+
+  <a class="chat" href="#chat" aria-label="Чат">
+    <span aria-hidden="true" style="display:inline-block;width:18px;height:18px;">
+      <svg viewBox="0 0 24 24" fill="none" style="width:100%;height:100%;">
+        <path d="M20 12c0 4.418-3.582 8-8 8a8.96 8.96 0 0 1-3.6-.75L4 20l.9-3.2A7.96 7.96 0 0 1 4 12c0-4.418 3.582-8 8-8s8 3.582 8 8Z" stroke="white" stroke-width="1.6" stroke-linejoin="round"/>
+      </svg>
+    </span>
+  </a>
+
+  <script>
+    const header = document.getElementById('siteHeader');
+    const toggleHeader = () => {
+      const y = window.scrollY || document.documentElement.scrollTop;
+      if (y < 40) header.classList.add('header--transparent');
+      else header.classList.remove('header--transparent');
+    };
+    toggleHeader();
+    window.addEventListener('scroll', toggleHeader, { passive: true });
+
+
+    (function () {
+  // ========= 1) ВСТАВЬ СЮДА =========
+  const BOT_TOKEN = "PASTE_BOT_TOKEN_HERE";
+  const CHAT_ID = "PASTE_CHAT_ID_HERE"; // например: -1001234567890 или 123456789
+
+  // анти-спам “на клиенте” (не защита, но режет случайные тыки)
+  const COOLDOWN_SECONDS = 20;
+
+  // ========= 2) DOM =========
+  const form = document.getElementById('leadForm');
+  const btn = document.getElementById('leadSubmit');
+  const ok = document.getElementById('leadSuccess');
+
+  const fields = {
+    name: form.querySelector('#name'),
+    contact: form.querySelector('#contact'),
+    where: form.querySelector('#where'),
+    details: form.querySelector('#details'),
+    consent: form.querySelector('#consent'),
+  };
+
+  const setError = (key, message) => {
+    const el = form.querySelector(`[data-error-for="${key}"]`);
+    if (el) el.textContent = message || '';
+
+    if (fields[key] && fields[key].classList) {
+      if (message) fields[key].classList.add('ta-invalid');
+      else fields[key].classList.remove('ta-invalid');
+    }
+
+    if (key === 'consent') {
+      const ui = form.querySelector('.ta-check__ui');
+      if (ui) ui.style.boxShadow = message ? '0 0 0 4px rgba(210,92,92,.12)' : 'none';
+    }
+  };
+
+  const clearErrors = () => {
+    Object.keys(fields).forEach(k => setError(k, ''));
+    ok.textContent = '';
+  };
+
+  const isValidContact = (v) => {
+    const s = (v || '').trim();
+    if (s.length < 5) return false;
+
+    const phone = /^\+?\d[\d\s().-]{7,}$/;     // +7 (999) 999-99-99
+    const tg = /^@[\w\d_]{4,}$/i;              // @username
+    const link = /(t\.me\/|wa\.me\/|whatsapp|telegram)/i;
+
+    return phone.test(s) || tg.test(s) || link.test(s);
+  };
+
+  const validate = () => {
+    clearErrors();
+    let okk = true;
+
+    const name = fields.name.value.trim();
+    const contact = fields.contact.value.trim();
+    const where = fields.where.value.trim();
+    const details = fields.details.value.trim();
+    const consent = fields.consent.checked;
+
+    if (name.length < 2) { setError('name', 'Введите имя (минимум 2 символа).'); okk = false; }
+    if (!isValidContact(contact)) { setError('contact', 'Укажите телефон (+7...), @telegram или ссылку на мессенджер.'); okk = false; }
+    if (where.length < 2) { setError('where', 'Укажите страну или регион.'); okk = false; }
+    if (details.length < 8) { setError('details', 'Коротко опишите даты/формат (например: конец мая, 10 дней, отдых для двоих).'); okk = false; }
+    if (!consent) { setError('consent', 'Нужно согласие на обработку данных.'); okk = false; }
+
+    return okk;
+  };
+
+  // убираем ошибку при вводе
+  ['input','change'].forEach(evt => {
+    form.addEventListener(evt, (e) => {
+      const id = e.target && e.target.id;
+      if (!id) return;
+      if (['name','contact','where','details'].includes(id)) setError(id, '');
+      if (id === 'consent') setError('consent', '');
+    });
+  });
+
+  function canSendNow() {
+    const last = Number(localStorage.getItem('ta_lead_last_send') || 0);
+    const now = Date.now();
+    return (now - last) > COOLDOWN_SECONDS * 1000;
+  }
+
+  function markSent() {
+    localStorage.setItem('ta_lead_last_send', String(Date.now()));
+  }
+
+  // ========= 3) ОТПРАВКА В TG “через картинку” (обходит CORS) =========
+  function sendToTelegram(text) {
+    if (!BOT_TOKEN || BOT_TOKEN.includes("PASTE_") || !CHAT_ID || CHAT_ID.includes("PASTE_")) {
+      throw new Error("Нужно вставить BOT_TOKEN и CHAT_ID");
+    }
+
+    // Telegram ограничивает длину сообщений ~4096 символов
+    const safeText = text.slice(0, 3500);
+
+    const url =
+      `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage` +
+      `?chat_id=${encodeURIComponent(CHAT_ID)}` +
+      `&text=${encodeURIComponent(safeText)}` +
+      `&disable_web_page_preview=1`;
+
+    // 1) основной способ (CORS-free)
+    const img = new Image();
+    img.src = url;
+
+    // 2) запасной "пинок" через fetch no-cors (ответ не читаем)
+    try {
+      fetch(url, { method: "GET", mode: "no-cors" }).catch(() => {});
+    } catch (_) {}
+
+    return true;
+  }
+
+  // ========= 4) SUBMIT =========
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!validate()) return;
+
+    if (!canSendNow()) {
+      ok.textContent = `Слишком быстро 😄 Подожди ${COOLDOWN_SECONDS} секунд и попробуй снова.`;
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Отправляю…';
+
+    const payload = {
+      name: fields.name.value.trim(),
+      contact: fields.contact.value.trim(),
+      where: fields.where.value.trim(),
+      details: fields.details.value.trim(),
+      source: window.location.href
+    };
+
+    const message =
+      `🟠 Новая заявка Travel Avenue\n\n` +
+      `Имя: ${payload.name}\n` +
+      `Контакт: ${payload.contact}\n` +
+      `Куда: ${payload.where}\n` +
+      `Даты/формат: ${payload.details}\n` +
+      `Страница: ${payload.source}`;
+
+    try {
+      sendToTelegram(message);
+      markSent();
+
+      ok.textContent = 'Заявка отправлена. Я свяжусь с вами в течение 24 часов.';
+      form.reset();
+    } catch (err) {
+      ok.textContent = 'Не удалось отправить. Проверь токен/чат и попробуй ещё раз.';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Отправить заявку';
+    }
+  });
+
+})();
+  </script>
+</body>
+</html>
